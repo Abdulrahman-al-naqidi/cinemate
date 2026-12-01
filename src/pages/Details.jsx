@@ -198,186 +198,190 @@ export default function Details() {
         </div>
       </section>
 
-      <section className="mx-auto mt-10 grid max-w-6xl gap-8 px-4 lg:grid-cols-3">
-        <div className="space-y-10 lg:col-span-2">
-          <div>
+      <section className="mx-auto mt-10 max-w-6xl space-y-12 px-4">
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
             <h2 className="mb-3 text-xl font-bold">Overview</h2>
             <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">
               {film.overview || "No overview available for this movie yet."}
             </p>
           </div>
 
-          {cast.length > 0 && (
-            <div>
-              <h2 className="mb-4 text-xl font-bold">Top cast</h2>
-              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-                {cast.map((person) => {
-                  const photo = imageUrl(person.profile_path, "w185");
-                  return (
-                    <li
-                      key={person.credit_id ?? person.id}
-                      className="overflow-hidden rounded-xl bg-white shadow-sm dark:bg-zinc-900"
-                    >
-                      {photo ? (
-                        <img
-                          src={photo}
-                          alt={person.name}
-                          loading="lazy"
-                          className="aspect-[2/3] w-full object-cover"
-                        />
-                      ) : (
-                        <div className="flex aspect-[2/3] w-full items-center justify-center bg-zinc-200 text-xs text-zinc-500 dark:bg-zinc-800">
-                          No photo
-                        </div>
-                      )}
-                      <div className="p-2">
-                        <p className="truncate text-sm font-semibold">
-                          {person.name}
-                        </p>
-                        <p className="truncate text-xs text-zinc-500">
-                          {person.character || "—"}
-                        </p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+          <aside className="space-y-6">
+            <div className="rounded-xl bg-white p-5 shadow-sm dark:bg-zinc-900">
+              <h2 className="mb-3 text-lg font-bold">Details</h2>
+              <dl className="text-sm">
+                <Fact label="Status">{film.status}</Fact>
+                <Fact label="Release date">{formatDate(film.release_date)}</Fact>
+                <Fact label="Runtime">{runtime}</Fact>
+                <Fact label="Rating">{score ? `${score} / 10` : null}</Fact>
+                <Fact label="Votes">{formatNumber(film.vote_count)}</Fact>
+                <Fact label="Popularity">
+                  {formatNumber(Math.round(film.popularity ?? 0))}
+                </Fact>
+                <Fact label="Original title">{film.original_title}</Fact>
+                <Fact label="Original language">
+                  {languageName(film.original_language)}
+                </Fact>
+                <Fact label="Director">
+                  {directors.length > 0
+                    ? directors.map((person) => person.name).join(", ")
+                    : null}
+                </Fact>
+                <Fact label="Budget">{formatMoney(film.budget)}</Fact>
+                <Fact label="Revenue">{formatMoney(film.revenue)}</Fact>
+                <Fact label="TMDB ID">
+                  <span className="font-mono">{film.id}</span>
+                </Fact>
+              </dl>
             </div>
-          )}
-
-          {recommendations.length > 0 && (
-            <div>
-              <h2 className="mb-4 text-xl font-bold">More like this</h2>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3">
-                {recommendations.map((movie) => {
-                  const thumb = imageUrl(movie.poster_path, "w342");
-                  return (
-                    <Link
-                      key={movie.id}
-                      to={`/movies/${movie.id}`}
-                      className="group overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:bg-zinc-900"
-                    >
-                      {thumb ? (
-                        <img
-                          src={thumb}
-                          alt={movie.title}
-                          loading="lazy"
-                          className="aspect-[2/3] w-full object-cover"
-                        />
-                      ) : (
-                        <div className="flex aspect-[2/3] w-full items-center justify-center bg-zinc-200 text-xs text-zinc-500 dark:bg-zinc-800">
-                          No poster
-                        </div>
-                      )}
-                      <div className="p-2">
-                        <p className="truncate text-sm font-semibold group-hover:text-rose-600 dark:group-hover:text-rose-400">
-                          {movie.title}
-                        </p>
-                        <p className="text-xs text-zinc-500">
-                          {formatYear(movie.release_date) || "—"}
-                        </p>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          </aside>
         </div>
 
-        <aside className="space-y-6">
-          <div className="rounded-xl bg-white p-5 shadow-sm dark:bg-zinc-900">
-            <h2 className="mb-3 text-lg font-bold">Details</h2>
-            <dl className="text-sm">
-              <Fact label="Status">{film.status}</Fact>
-              <Fact label="Release date">{formatDate(film.release_date)}</Fact>
-              <Fact label="Runtime">{runtime}</Fact>
-              <Fact label="Rating">
-                {score ? `${score} / 10` : null}
-              </Fact>
-              <Fact label="Votes">{formatNumber(film.vote_count)}</Fact>
-              <Fact label="Popularity">
-                {formatNumber(Math.round(film.popularity ?? 0))}
-              </Fact>
-              <Fact label="Original title">{film.original_title}</Fact>
-              <Fact label="Original language">
-                {languageName(film.original_language)}
-              </Fact>
-              <Fact label="Director">
-                {directors.length > 0
-                  ? directors.map((person) => person.name).join(", ")
-                  : null}
-              </Fact>
-              <Fact label="Budget">{formatMoney(film.budget)}</Fact>
-              <Fact label="Revenue">{formatMoney(film.revenue)}</Fact>
-              <Fact label="TMDB ID">
-                <span className="font-mono">{film.id}</span>
-              </Fact>
-            </dl>
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            {cast.length > 0 && (
+              <>
+                <h2 className="mb-4 text-xl font-bold">Top cast</h2>
+                <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                  {cast.map((person) => {
+                    const photo = imageUrl(person.profile_path, "w185");
+                    return (
+                      <li
+                        key={person.credit_id ?? person.id}
+                        className="overflow-hidden rounded-xl bg-white shadow-sm dark:bg-zinc-900"
+                      >
+                        {photo ? (
+                          <img
+                            src={photo}
+                            alt={person.name}
+                            loading="lazy"
+                            className="aspect-[2/3] w-full object-cover"
+                          />
+                        ) : (
+                          <div className="flex aspect-[2/3] w-full items-center justify-center bg-zinc-200 text-xs text-zinc-500 dark:bg-zinc-800">
+                            No photo
+                          </div>
+                        )}
+                        <div className="p-2">
+                          <p className="truncate text-sm font-semibold">
+                            {person.name}
+                          </p>
+                          <p className="truncate text-xs text-zinc-500">
+                            {person.character || "—"}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            )}
           </div>
 
-          {companies.length > 0 && (
-            <div className="rounded-xl bg-white p-5 shadow-sm dark:bg-zinc-900">
-              <h2 className="mb-3 text-lg font-bold">Production</h2>
-              <ul className="space-y-3 text-sm">
-                {companies.map((company) => {
-                  const logo = imageUrl(company.logo_path, "w92");
-                  return (
-                    <li key={company.id} className="flex items-center gap-3">
-                      {logo && (
-                        <img
-                          src={logo}
-                          alt=""
-                          loading="lazy"
-                          className="h-6 w-12 shrink-0 object-contain"
-                        />
-                      )}
-                      <span className="min-w-0">
-                        <span className="block truncate font-semibold">
-                          {company.name}
-                        </span>
-                        {company.origin_country && (
-                          <span className="text-xs text-zinc-500">
-                            {regionName(company.origin_country)}
-                          </span>
+          <aside className="space-y-6">
+            {companies.length > 0 && (
+              <div className="rounded-xl bg-white p-5 shadow-sm dark:bg-zinc-900">
+                <h2 className="mb-3 text-lg font-bold">Production</h2>
+                <ul className="space-y-3 text-sm">
+                  {companies.map((company) => {
+                    const logo = imageUrl(company.logo_path, "w92");
+                    return (
+                      <li key={company.id} className="flex items-center gap-3">
+                        {logo && (
+                          <img
+                            src={logo}
+                            alt=""
+                            loading="lazy"
+                            className="h-7 w-14 shrink-0 object-contain"
+                          />
                         )}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
+                        <span className="min-w-0">
+                          <span className="block truncate font-semibold">
+                            {company.name}
+                          </span>
+                          {company.origin_country && (
+                            <span className="text-xs text-zinc-500">
+                              {regionName(company.origin_country)}
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
 
-          {(countries.length > 0 || languages.length > 0) && (
-            <div className="rounded-xl bg-white p-5 shadow-sm dark:bg-zinc-900">
-              {countries.length > 0 && (
-                <>
-                  <h2 className="mb-2 text-lg font-bold">Countries</h2>
-                  <div className="mb-4 flex flex-wrap gap-2">
-                    {countries.map((country) => (
-                      <Chip key={country.iso_3166_1}>
-                        {country.name || regionName(country.iso_3166_1)}
-                      </Chip>
-                    ))}
-                  </div>
-                </>
-              )}
-              {languages.length > 0 && (
-                <>
-                  <h2 className="mb-2 text-lg font-bold">Languages</h2>
-                  <div className="flex flex-wrap gap-2">
-                    {languages.map((language) => (
-                      <Chip key={language.iso_639_1}>
-                        {language.english_name || language.name}
-                      </Chip>
-                    ))}
-                  </div>
-                </>
-              )}
+            {(countries.length > 0 || languages.length > 0) && (
+              <div className="rounded-xl bg-white p-5 shadow-sm dark:bg-zinc-900">
+                {countries.length > 0 && (
+                  <>
+                    <h2 className="mb-2 text-lg font-bold">Countries</h2>
+                    <div className="mb-4 flex flex-wrap gap-2">
+                      {countries.map((country) => (
+                        <Chip key={country.iso_3166_1}>
+                          {country.name || regionName(country.iso_3166_1)}
+                        </Chip>
+                      ))}
+                    </div>
+                  </>
+                )}
+                {languages.length > 0 && (
+                  <>
+                    <h2 className="mb-2 text-lg font-bold">Languages</h2>
+                    <div className="flex flex-wrap gap-2">
+                      {languages.map((language) => (
+                        <Chip key={language.iso_639_1}>
+                          {language.english_name || language.name}
+                        </Chip>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+          </aside>
+        </div>
+
+        {recommendations.length > 0 && (
+          <div>
+            <h2 className="mb-4 text-xl font-bold">More like this</h2>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              {recommendations.map((movie) => {
+                const thumb = imageUrl(movie.poster_path, "w342");
+                return (
+                  <Link
+                    key={movie.id}
+                    to={`/movies/${movie.id}`}
+                    className="group overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:bg-zinc-900"
+                  >
+                    {thumb ? (
+                      <img
+                        src={thumb}
+                        alt={movie.title}
+                        loading="lazy"
+                        className="aspect-[2/3] w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex aspect-[2/3] w-full items-center justify-center bg-zinc-200 text-xs text-zinc-500 dark:bg-zinc-800">
+                        No poster
+                      </div>
+                    )}
+                    <div className="p-2">
+                      <p className="truncate text-sm font-semibold group-hover:text-rose-600 dark:group-hover:text-rose-400">
+                        {movie.title}
+                      </p>
+                      <p className="text-xs text-zinc-500">
+                        {formatYear(movie.release_date) || "—"}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
-          )}
-        </aside>
+          </div>
+        )}
       </section>
     </main>
   );
